@@ -1,0 +1,24 @@
+Install nginx
+
+
+
+playbook
+
+host: all
+become: yes
+tasks:
+   - name - check nginx is installed
+     ansible.builtin.package:
+      name : nginx
+      state: present
+    when ansible_facts['os_family'] == "Debian/Unix"
+
+  ansible.builtin.package:
+     name: nginx
+     tate: present
+  where os="Redhat"
+
+
+  F
+
+

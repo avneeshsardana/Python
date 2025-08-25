@@ -1,0 +1,21 @@
+
+import boto3
+import requests
+def lamda_handler(event,context):
+    s3_client = boto3.client("s3")
+
+    try:
+        response = s3_client.get_object(Bucket="fr_fast_dev", key="File_name")
+        file_content = response['Body'].read()
+        response = requests.put(artifactory_url,data=file_content, headers=headers)
+
+        if response.status_code == 201: 
+           print("File uploaded to Jfrog repository")
+        else:
+           print("Fail;ed to upload")
+
+
+    except Exception as e:
+      print("Error: {str(e)}")
+
+
